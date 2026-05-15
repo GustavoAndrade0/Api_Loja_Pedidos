@@ -88,7 +88,7 @@ CREATE DATABASE LojaDB;
 ### 1️⃣ Clonar o repositório
 
 ```bash
-git clone URL_DO_REPOSITORIO
+git clone https://github.com/GustavoAndrade0/Api_Loja_Pedidos.git
 ```
 
 ---
