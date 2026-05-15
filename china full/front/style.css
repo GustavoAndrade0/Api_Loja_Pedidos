@@ -1,0 +1,387 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Cinzel+Decorative:wght@400;700&family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap');
+
+/* ============================================
+   SKYRIM – THE ELDER SCROLLS V
+   Consulta de Clientes · Nordic UI
+   ============================================ */
+
+:root {
+  --bg-void:       #070605;
+  --bg-deep:       #0d0b09;
+  --bg-stone:      #181410;
+  --bg-panel:      #1e1a14;
+  --bg-item:       #171310;
+
+  --gold:          #c9a84c;
+  --gold-bright:   #efd078;
+  --gold-dim:      #7a6530;
+  --gold-glow:     rgba(201, 168, 76, 0.18);
+
+  --red:           #7a1414;
+  --red-bright:    #c03030;
+  --cyan:          #1a6a80;
+  --cyan-bright:   #30b8d8;
+
+  --text-parchment: #e8d5a8;
+  --text-dim:       #9a8060;
+  --text-faint:     #5a4830;
+}
+
+/* ── Reset ── */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+/* ── Body ── */
+body {
+  background-color: var(--bg-void);
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% 0%,   rgba(201,168,76,.06) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 40% at 10% 100%,  rgba(122, 20, 20,.07) 0%, transparent 55%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='3' height='3'%3E%3Crect width='3' height='3' fill='%230d0b09'/%3E%3Crect x='0' y='0' width='1' height='1' fill='%23111010' opacity='.4'/%3E%3Crect x='2' y='2' width='1' height='1' fill='%230a0908' opacity='.3'/%3E%3C/svg%3E");
+  color: var(--text-parchment);
+  font-family: 'Crimson Text', Georgia, serif;
+  font-size: 18px;
+  line-height: 1.6;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 50px 20px 60px;
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: var(--bg-void); }
+::-webkit-scrollbar-thumb { background: var(--gold-dim); border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: var(--gold); }
+::selection { background: rgba(201,168,76,.25); color: var(--gold-bright); }
+
+/* ============================================
+   CONTAINER – O grimório de registros
+   ============================================ */
+.container {
+  width: 100%;
+  max-width: 680px;
+  background: linear-gradient(175deg, #201c16 0%, #141008 100%);
+  border: 1px solid var(--gold-dim);
+  position: relative;
+  padding: 44px 48px 40px;
+  margin-bottom: 0;
+
+  box-shadow:
+    0 0 0 1px var(--bg-void),
+    0 0 60px rgba(0,0,0,.9),
+    0 0 100px rgba(0,0,0,.6),
+    inset 0 1px 0 rgba(201,168,76,.15),
+    inset 0 -1px 0 rgba(201,168,76,.08);
+}
+
+/* Cantos dourados – nórdico */
+.container::before,
+.container::after {
+  content: '';
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  border-color: var(--gold);
+  border-style: solid;
+}
+.container::before { top: -1px; left: -1px; border-width: 2px 0 0 2px; }
+.container::after  { bottom: -1px; right: -1px; border-width: 0 2px 2px 0; }
+
+/* ── Título h1 ── */
+h1 {
+  font-family: 'Cinzel Decorative', 'Cinzel', serif;
+  font-weight: 700;
+  font-size: 1.9rem;
+  color: var(--gold-bright);
+  text-align: center;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  text-shadow:
+    0 0 30px rgba(240, 200, 80, .35),
+    0 2px 6px rgba(0,0,0,.9);
+  margin-bottom: 32px;
+  padding-bottom: 20px;
+  position: relative;
+}
+
+/* Linha dourada abaixo do título */
+h1::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 50%;
+  transform: translateX(-50%);
+  width: 85%; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), var(--gold-bright), var(--gold), transparent);
+  opacity: .7;
+}
+
+/* Diamante central decorativo */
+h1::before {
+  content: '◆';
+  position: absolute;
+  bottom: -7px; left: 50%;
+  transform: translateX(-50%);
+  font-size: .6rem;
+  color: var(--gold);
+  background: var(--bg-stone);
+  padding: 0 6px;
+  line-height: 1;
+}
+
+/* ============================================
+   LISTA DE CLIENTES
+   ============================================ */
+#cliente-lista {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 40px;
+}
+
+#cliente-lista:empty::after {
+  content: '— Nenhum registro encontrado —';
+  display: block;
+  text-align: center;
+  color: var(--text-faint);
+  font-style: italic;
+  font-size: .95rem;
+  letter-spacing: .06em;
+  padding: 20px 0;
+}
+
+#cliente-lista li {
+  background: linear-gradient(135deg, #1c1710 0%, #141008 100%);
+  border: 1px solid var(--gold-dim);
+  border-left: 3px solid var(--gold);
+  padding: 13px 18px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  font-size: 1.05rem;
+  color: var(--text-parchment);
+  transition: background .2s, box-shadow .2s, border-left-color .2s;
+  position: relative;
+}
+
+/* Símbolo nórdico antes de cada item */
+#cliente-lista li::before {
+  content: '⚔';
+  color: var(--gold-dim);
+  font-size: .8rem;
+  flex-shrink: 0;
+  transition: color .2s;
+}
+
+#cliente-lista li:hover {
+  background: linear-gradient(135deg, #241f14 0%, #1a1409 100%);
+  border-left-color: var(--gold-bright);
+  box-shadow: inset 0 0 20px rgba(201,168,76,.06), 0 0 8px rgba(0,0,0,.4);
+}
+
+#cliente-lista li:hover::before {
+  color: var(--gold);
+}
+
+/* Botões dentro dos li */
+#cliente-lista button {
+  font-family: 'Cinzel', serif !important;
+  font-size: .68rem !important;
+  letter-spacing: .1em !important;
+  text-transform: uppercase !important;
+  font-weight: 600 !important;
+  padding: 5px 14px !important;
+  cursor: pointer !important;
+  transition: box-shadow .2s, filter .2s !important;
+  margin-left: auto;
+  border: 1px solid !important;
+}
+
+/* Botão Editar (sobrescreve inline style="background-color:cyan") */
+#cliente-lista button[onclick*="prepararEdicao"] {
+  background: linear-gradient(180deg, #0a1f28 0%, #060f14 100%) !important;
+  border-color: var(--cyan) !important;
+  color: var(--cyan-bright) !important;
+}
+#cliente-lista button[onclick*="prepararEdicao"]:hover {
+  box-shadow: 0 0 14px rgba(48,184,216,.3) !important;
+  filter: brightness(1.2) !important;
+}
+
+/* Botão Excluir (sobrescreve inline style="background-color:red") */
+#cliente-lista button[onclick*="Deletar"] {
+  background: linear-gradient(180deg, #1e0909 0%, #110404 100%) !important;
+  border-color: var(--red) !important;
+  color: var(--red-bright) !important;
+}
+#cliente-lista button[onclick*="Deletar"]:hover {
+  box-shadow: 0 0 14px rgba(192,48,48,.35) !important;
+  filter: brightness(1.2) !important;
+}
+
+/* ============================================
+   FORMULÁRIO – fora do .container
+   ============================================ */
+
+/* Painel do formulário */
+body > label:first-of-type {
+  margin-top: 0;
+  border-top: 1px solid var(--gold-dim);
+}
+
+body > label,
+body > input,
+body > button {
+  width: 100%;
+  max-width: 680px;
+  display: block;
+}
+
+/* Separador e fundo do form */
+body > label:first-of-type {
+  position: relative;
+  margin-top: 0;
+  padding-top: 32px;
+}
+
+body > label:first-of-type::before {
+  content: '⟡  Adicionar / Editar Registro  ⟡';
+  display: block;
+  font-family: 'Cinzel', serif;
+  font-size: .72rem;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--gold-dim);
+  text-align: center;
+  padding: 14px 0 22px;
+  border-top: 1px solid var(--gold-dim);
+  border-bottom: none;
+  margin-bottom: 6px;
+}
+
+/* Labels */
+body > label {
+  font-family: 'Cinzel', serif;
+  font-size: .78rem;
+  font-weight: 600;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-top: 18px;
+  margin-bottom: 6px;
+}
+
+/* Inputs */
+body > input[type="text"] {
+  background: linear-gradient(180deg, #0c0a07 0%, #131008 100%);
+  border: 1px solid var(--gold-dim);
+  border-bottom: 2px solid var(--gold-dim);
+  color: var(--text-parchment);
+  font-family: 'Crimson Text', serif;
+  font-size: 1.1rem;
+  padding: 11px 16px;
+  outline: none;
+  transition: border-color .2s, box-shadow .2s;
+  caret-color: var(--gold-bright);
+  letter-spacing: .03em;
+}
+
+body > input[type="text"]::placeholder {
+  color: var(--text-faint);
+  font-style: italic;
+}
+
+body > input[type="text"]:focus {
+  border-color: var(--gold);
+  border-bottom-color: var(--gold-bright);
+  box-shadow:
+    0 0 0 1px rgba(201,168,76,.2),
+    0 6px 24px rgba(0,0,0,.5);
+  background: linear-gradient(180deg, #100d08 0%, #181309 100%);
+}
+
+/* ── Linha de botões ── */
+.btn-row {
+  display: flex;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+/* Botões principais */
+body > button {
+  font-family: 'Cinzel', serif;
+  font-size: .82rem;
+  font-weight: 700;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  padding: 13px 0;
+  border: 1px solid;
+  cursor: pointer;
+  transition: all .22s ease;
+  position: relative;
+  overflow: hidden;
+  margin-top: 20px;
+}
+
+body > button::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(255,255,255,.04) 0%, transparent 100%);
+  pointer-events: none;
+}
+
+/* Cadastrar */
+body > button[value="cadastrar"] {
+  background: linear-gradient(180deg, #28200e 0%, #1a1408 100%);
+  border-color: var(--gold);
+  color: var(--gold-bright);
+  max-width: 320px;
+}
+body > button[value="cadastrar"]:hover {
+  background: linear-gradient(180deg, #362b12 0%, #261c0b 100%);
+  box-shadow:
+    0 0 20px rgba(201,168,76,.22),
+    0 0 0 1px rgba(201,168,76,.5),
+    inset 0 1px 0 rgba(240,210,100,.15);
+  color: var(--gold-bright);
+  text-shadow: 0 0 12px rgba(240,200,80,.5);
+}
+body > button[value="cadastrar"]:active {
+  filter: brightness(.9);
+  transform: translateY(1px);
+}
+
+/* Atualizar */
+body > button[value="atualizar"] {
+  background: linear-gradient(180deg, #1c0d0d 0%, #110707 100%);
+  border-color: var(--red);
+  color: #cc4040;
+  max-width: 320px;
+}
+body > button[value="atualizar"]:hover {
+  background: linear-gradient(180deg, #2a1010 0%, #1a0808 100%);
+  box-shadow:
+    0 0 20px rgba(192,48,48,.25),
+    0 0 0 1px rgba(192,48,48,.5);
+  color: var(--red-bright);
+  text-shadow: 0 0 12px rgba(192,48,48,.4);
+}
+body > button[value="atualizar"]:active {
+  filter: brightness(.9);
+  transform: translateY(1px);
+}
+
+/* ── Animação de entrada ── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.container          { animation: fadeUp .5s ease both; }
+body > label        { animation: fadeUp .5s ease .12s both; }
+body > input        { animation: fadeUp .5s ease .18s both; }
+body > button       { animation: fadeUp .5s ease .28s both; }
+#cliente-lista li   { animation: fadeUp .35s ease both; }
